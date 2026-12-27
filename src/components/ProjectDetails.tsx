@@ -64,6 +64,7 @@ export default function ProjectDetails({
   const objective = project.objective[lang];
   const methodology = project.methodology[lang];
   const findings = project.findings[lang];
+  const metrics = project.metrics[lang].slice(0, 3);
 
   return (
     <div
@@ -89,12 +90,12 @@ export default function ProjectDetails({
           <div className="flex items-start justify-between gap-4">
             <div>
               <div className="flex flex-wrap gap-1.5 mb-3">
-                {project.domain.split("·").map((d) => (
+                {project.roles.map((role) => (
                   <span
-                    key={d}
-                    className="text-[10px] font-semibold uppercase tracking-wider bg-[#83E6B2]/10 border border-[#83E6B2]/20 text-[#83E6B2] px-2 py-0.5 rounded-full"
+                    key={role}
+                    className="text-[10px] font-mono font-semibold uppercase tracking-wider bg-[#83E6B2]/15 border border-[#83E6B2]/35 text-[#83E6B2] px-2 py-0.5 rounded-full"
                   >
-                    {d.trim()}
+                    {role}
                   </span>
                 ))}
               </div>
@@ -116,12 +117,20 @@ export default function ProjectDetails({
             </button>
           </div>
 
-          {/* Tech tags */}
+          {/* Metric chips & Tech tags */}
           <div className="flex flex-wrap gap-1.5 mt-4">
+            {metrics.map((metric) => (
+              <span
+                key={metric}
+                className="font-mono text-xs font-semibold bg-white/10 border border-white/20 text-white px-2.5 py-1 rounded-lg"
+              >
+                {metric}
+              </span>
+            ))}
             {project.techTags.map((tag) => (
               <span
                 key={tag}
-                className="text-xs bg-white/10 text-white/70 px-2.5 py-1 rounded-full"
+                className="text-xs bg-[#83E6B2]/10 border border-[#83E6B2]/20 text-[#83E6B2] px-2.5 py-1 rounded-full"
               >
                 {tag}
               </span>
@@ -200,8 +209,25 @@ export default function ProjectDetails({
           </div>
 
           {/* Links */}
-          {(project.githubUrl || project.notionUrl || project.demoUrl) && (
+          {(project.githubUrl ||
+            project.notionUrl ||
+            (project.demoLinks && project.demoLinks.length > 0)) && (
             <div className="flex flex-wrap gap-3 pt-2 border-t border-[#E2EAE7]">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg border transition-colors",
+                    "border-[#0B1715] text-[#0B1715] hover:bg-[#0B1715] hover:text-white",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1715]",
+                  )}
+                >
+                  <GithubIcon size={15} />
+                  {t.github}
+                </a>
+              )}
               {project.notionUrl && (
                 <a
                   href={project.notionUrl}
@@ -214,69 +240,25 @@ export default function ProjectDetails({
                   )}
                 >
                   <NotionIcon size={16} />
-                  Notion Docs
+                  {t.notion}
                 </a>
               )}
-              {project.githubUrl && (
+              {project.demoLinks?.map((demo) => (
                 <a
-                  href={project.githubUrl}
+                  key={demo.url}
+                  href={demo.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    "flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg border transition-colors",
-                    "border-[#0B1715] text-[#0B1715] hover:bg-[#0B1715] hover:text-white",
+                    "flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg transition-colors",
+                    "bg-[#83E6B2] text-[#0B1715] hover:bg-[#6dd4a0]",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1715]",
                   )}
                 >
-                  {project.githubUrl.includes("notion.") ? (
-                    <>
-                      <NotionIcon size={16} />
-                      Notion Docs
-                    </>
-                  ) : (
-                    <>
-                      <GithubIcon size={15} />
-                      {t.github}
-                    </>
-                  )}
+                  <ExternalLink size={15} />
+                  {demo.label[lang]}
                 </a>
-              )}
-              {Array.isArray(project.demoUrl)
-                ? project.demoUrl.map((url, i) => (
-                    <a
-                      key={url}
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={cn(
-                        "flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg transition-colors",
-                        "bg-[#83E6B2] text-[#0B1715] hover:bg-[#6dd4a0]",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1715]",
-                      )}
-                    >
-                      <ExternalLink size={15} />
-                      {project.demoUrl &&
-                      Array.isArray(project.demoUrl) &&
-                      project.demoUrl.length > 1
-                        ? `${t.live_demo} ${i + 1}`
-                        : t.live_demo}
-                    </a>
-                  ))
-                : project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={cn(
-                        "flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg transition-colors",
-                        "bg-[#83E6B2] text-[#0B1715] hover:bg-[#6dd4a0]",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1715]",
-                      )}
-                    >
-                      <ExternalLink size={15} />
-                      {t.live_demo}
-                    </a>
-                  )}
+              ))}
             </div>
           )}
         </div>

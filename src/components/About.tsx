@@ -17,14 +17,14 @@ export default function About() {
       ([entry]) => {
         if (entry.isIntersecting) {
           el.querySelectorAll<HTMLElement>('[data-reveal]').forEach((child, i) => {
-            child.style.transitionDelay = `${i * 100}ms`;
+            child.style.transitionDelay = `${i * 40}ms`;
             child.classList.add('opacity-100', 'translate-y-0');
-            child.classList.remove('opacity-0', 'translate-y-6');
+            child.classList.remove('opacity-0', 'translate-y-3');
           });
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.01, rootMargin: '0px 0px -20px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -57,7 +57,7 @@ export default function About() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header in Brittany Chiang numbering style */}
-        <div data-reveal className="opacity-0 translate-y-6 transition-all duration-700 mb-14">
+        <div data-reveal className="opacity-0 translate-y-3 transition-all duration-300 mb-14">
           <div className="flex items-center gap-3">
             <span className="font-mono text-[#1e6144] text-xl sm:text-2xl font-bold">
               01.
@@ -79,7 +79,7 @@ export default function About() {
               <p
                 key={i}
                 data-reveal
-                className="opacity-0 translate-y-6 transition-all duration-700 text-[#172520]/80 leading-relaxed text-base"
+                className="opacity-0 translate-y-3 transition-all duration-300 text-[#172520]/80 leading-relaxed text-base"
               >
                 {para}
               </p>
@@ -92,7 +92,7 @@ export default function About() {
               <div
                 key={title}
                 data-reveal
-                className="opacity-0 translate-y-6 transition-all duration-700 flex gap-4 bg-white border border-[#E2EAE7] rounded-xl p-5 shadow-sm hover:shadow-md hover:border-[#83E6B2] hover:-translate-y-1 transition-all duration-300 group"
+                className="opacity-0 translate-y-3 flex gap-4 bg-white border border-[#E2EAE7] rounded-xl p-5 shadow-sm hover:shadow-md hover:border-[#83E6B2] hover:-translate-y-1 transition-all duration-300 group"
               >
                 <div className="shrink-0 w-11 h-11 rounded-xl bg-[#0B1715] flex items-center justify-center group-hover:scale-105 transition-transform">
                   <Icon size={20} className="text-[#83E6B2]" aria-hidden="true" />

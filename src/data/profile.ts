@@ -74,9 +74,11 @@ export const skillCategories = [
       "Excel",
       "Google Sheets",
       "SQL / MySQL",
+      "Oracle Database",
       "Python",
       "Pandas",
       "Scikit-learn",
+      "SPSS",
     ],
   },
   {
