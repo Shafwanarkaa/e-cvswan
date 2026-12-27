@@ -1,4 +1,4 @@
-export type ProjectRole = "Data Analyst" | "Data Scientist" | "Data Engineer";
+export type ProjectRole = "Analytics & BI" | "ML & Statistics" | "SQL & Database";
 
 export interface ProjectDemoLink {
   label: {
@@ -52,7 +52,7 @@ export const projects: Project[] = [
     slug: "global-ecommerce-sales-profitability-analytics",
     domain: "E-Commerce · Profitability · BI",
     period: "Dec 2026",
-    roles: ["Data Analyst"],
+    roles: ["Analytics & BI"],
     metrics: {
       en: ["51,257 rows", "25,026 orders", "2011-2014"],
       id: ["51.257 baris", "25.026 pesanan", "2011-2014"],
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     slug: "business-intelligence-pipeline",
     domain: "Retail · E-Commerce · F&B",
     period: "Jul 2026",
-    roles: ["Data Analyst", "Data Engineer"],
+    roles: ["Analytics & BI", "SQL & Database"],
     metrics: {
       en: ["3 domains", "4-table ERD"],
       id: ["3 domain", "ERD 4 tabel"],
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     slug: "manchester-united-performance-analysis",
     domain: "Sports Analytics · Clustering",
     period: "Dec 2026",
-    roles: ["Data Analyst", "Data Scientist"],
+    roles: ["Analytics & BI", "ML & Statistics"],
     metrics: {
       en: ["240 rows", "42 columns", "K-Means"],
       id: ["240 baris", "42 kolom", "K-Means"],
@@ -192,7 +192,7 @@ export const projects: Project[] = [
     slug: "healthone-medical-system-database-design",
     domain: "Healthcare · Database Architecture",
     period: "2024",
-    roles: ["Data Engineer"],
+    roles: ["SQL & Database"],
     metrics: {
       en: ["Normalized Schema", "Subtype/Supertype", "Oracle SQL"],
       id: ["Skema Ternormalisasi", "Subtype/Supertype", "Oracle SQL"],
@@ -231,7 +231,7 @@ export const projects: Project[] = [
     slug: "jakarta-air-quality-analysis-classification",
     domain: "Environment · Machine Learning",
     period: "2010–2025 Data",
-    roles: ["Data Scientist"],
+    roles: ["ML & Statistics"],
     metrics: {
       en: ["5,500+ rows", "99.78% RF Acc", "15 yrs data"],
       id: ["5.500+ baris", "99,78% Akurasi RF", "15 thn data"],
@@ -270,7 +270,7 @@ export const projects: Project[] = [
     slug: "sistem-pendukung-keputusan-pengadaan-bahan-baku",
     domain: "Decision Support · Procurement",
     period: "Apr 2026",
-    roles: ["Data Analyst"],
+    roles: ["Analytics & BI"],
     metrics: {
       en: ["98 raw materials", "SAW Method"],
       id: ["98 bahan baku", "Metode SAW"],
@@ -313,7 +313,7 @@ export const projects: Project[] = [
     slug: "dashboard-analisis-penjualan-ritel",
     domain: "Retail Analytics · Business Intelligence",
     period: "Nov 2025",
-    roles: ["Data Analyst"],
+    roles: ["Analytics & BI"],
     metrics: {
       en: ["10,000+ orders", "Rp935M revenue", "4,500 customers"],
       id: ["10.000+ pesanan", "Rp935 jt omzet", "4.500 pelanggan"],
@@ -364,7 +364,7 @@ export const projects: Project[] = [
     slug: "analisis-klastering-destinasi-wisata-bali",
     domain: "Tourism · Clustering · EDA",
     period: "Dec 2024",
-    roles: ["Data Scientist"],
+    roles: ["ML & Statistics"],
     metrics: {
       en: ["34 destinations", "3 clusters"],
       id: ["34 destinasi", "3 klaster"],
@@ -408,7 +408,7 @@ export const projects: Project[] = [
     slug: "video-game-sales-dashboard-powerbi-workshop",
     domain: "Gaming · Workshop · Data Storytelling",
     period: "Power BI Workshop",
-    roles: ["Data Analyst"],
+    roles: ["Analytics & BI"],
     metrics: {
       en: ["2,434M EU Sales", "Tech Facilitator"],
       id: ["2.434 jt EU Sales", "Fasilitator Teknis"],
@@ -447,7 +447,7 @@ export const projects: Project[] = [
     slug: "statistical-analysis-hypothesis-testing-spss",
     domain: "Statistics · Survey Research",
     period: "SPSS Research",
-    roles: ["Data Analyst", "Data Scientist"],
+    roles: ["Analytics & BI", "ML & Statistics"],
     metrics: {
       en: ["111 respondents", "F = 31.709", "p < 0.001"],
       id: ["111 responden", "F = 31,709", "p < 0,001"],

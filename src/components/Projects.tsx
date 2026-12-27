@@ -26,11 +26,11 @@ type FilterOption = 'All' | ProjectRole;
 const INITIAL_VISIBLE = 6;
 
 const ROLE_BADGE_STYLES: Record<ProjectRole, string> = {
-  'Data Analyst':
+  'Analytics & BI':
     'bg-[#83E6B2]/15 text-[#83E6B2] border-[#83E6B2]/35',
-  'Data Scientist':
+  'ML & Statistics':
     'bg-emerald-400/12 text-emerald-200 border-emerald-300/30',
-  'Data Engineer':
+  'SQL & Database':
     'bg-teal-400/12 text-teal-200 border-teal-300/30',
 };
 
@@ -64,19 +64,19 @@ export default function Projects() {
     () => [
       { key: 'All', label: t.filter_all, count: projects.length },
       {
-        key: 'Data Analyst',
+        key: 'Analytics & BI',
         label: t.filter_da,
-        count: projects.filter((p) => p.roles.includes('Data Analyst')).length,
+        count: projects.filter((p) => p.roles.includes('Analytics & BI')).length,
       },
       {
-        key: 'Data Scientist',
+        key: 'ML & Statistics',
         label: t.filter_ds,
-        count: projects.filter((p) => p.roles.includes('Data Scientist')).length,
+        count: projects.filter((p) => p.roles.includes('ML & Statistics')).length,
       },
       {
-        key: 'Data Engineer',
+        key: 'SQL & Database',
         label: t.filter_de,
-        count: projects.filter((p) => p.roles.includes('Data Engineer')).length,
+        count: projects.filter((p) => p.roles.includes('SQL & Database')).length,
       },
     ],
     [t.filter_all, t.filter_da, t.filter_ds, t.filter_de],
