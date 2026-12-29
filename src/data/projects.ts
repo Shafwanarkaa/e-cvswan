@@ -52,7 +52,7 @@ export const projects: Project[] = [
     slug: "global-ecommerce-sales-profitability-analytics",
     domain: "E-Commerce · Profitability · BI",
     period: "Dec 2026",
-    roles: ["Analytics & BI"],
+    roles: ["Analytics & BI", "SQL & Database"],
     metrics: {
       en: ["51,257 rows", "25,026 orders", "2011-2014"],
       id: ["51.257 baris", "25.026 pesanan", "2011-2014"],

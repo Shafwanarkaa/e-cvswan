@@ -70,7 +70,7 @@ export default function Hero() {
 
           {/* Big Name Heading */}
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
-            Hi, I&apos;m{' '}
+            {t.greeting}{' '}
             <span className="text-white hover:text-[#83E6B2] transition-colors">
               {profile.name}
             </span>
@@ -102,7 +102,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-[#83E6B2]/30 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer text-sm"
             >
               <Mail size={16} className="text-[#83E6B2]" />
-              <span>Get in Touch</span>
+              <span>{t.cta_contact}</span>
             </button>
           </div>
 
@@ -191,7 +191,7 @@ export default function Hero() {
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#83E6B2]" />
                 </span>
                 <span className="text-xs font-semibold text-white tracking-wide">
-                  Open to work
+                  {t.open_to_work}
                 </span>
               </div>
             </div>

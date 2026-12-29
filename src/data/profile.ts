@@ -38,8 +38,8 @@ export const certifications = [
   {
     id: "cert-3",
     name: {
-      en: "Data Visual Looker & Python",
-      id: "Data Visual Looker & Python",
+      en: "Data Visualization Looker & Python",
+      id: "Data Visualization Looker & Python",
     },
     provider: "MySkill",
     verifyUrl: undefined,

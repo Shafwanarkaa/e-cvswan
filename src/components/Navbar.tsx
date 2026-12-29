@@ -27,16 +27,25 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+      // Force active section to Contact when scrolled near the bottom of the page (Contact / Footer)
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        setActiveSection("contact");
+        return;
+      }
       // Track active section
       const sections = NAV_ITEMS.map((id) => document.getElementById(id));
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = sections[i];
-        if (el && window.scrollY >= el.offsetTop - 120) {
+        if (el && window.scrollY >= el.offsetTop - 160) {
           setActiveSection(NAV_ITEMS[i]);
           break;
         }
       }
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);

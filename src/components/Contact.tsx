@@ -97,11 +97,11 @@ export default function Contact() {
               <div className="w-12 h-12 rounded-xl bg-[#83E6B2]/10 border border-[#83E6B2]/20 flex items-center justify-center group-hover:bg-[#83E6B2]/20 transition-colors">
                 <Icon size={20} className="text-[#83E6B2]" aria-hidden="true" />
               </div>
-              <div>
+              <div className="w-full min-w-0">
                 <p className="text-[#A7B6AF] text-xs font-medium uppercase tracking-wide mb-1">
                   {label}
                 </p>
-                <p className="text-white text-sm font-medium truncate max-w-[180px]">
+                <p className="text-white text-[13px] font-medium leading-snug break-all sm:break-words">
                   {value}
                 </p>
               </div>
